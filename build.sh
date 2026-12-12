@@ -17,17 +17,26 @@ cat <<'HEAD'
 HEAD
 }
 
+rewrite() {
+  sed -e 's|https://claude.ai/artifact/L4VSE7AV435G2d3v7KzxPw|01-isen-och-de-forsta-manniskorna.html|g' \
+      -e 's|https://claude.ai/artifact/3nDFNcZb7sUJEeqUGCEtq7|02-de-forsta-bonderna.html|g' \
+      -e 's|https://claude.ai/artifact/MmrgHrKy5dhgDpu8m9HcQ9|02-de-forsta-bonderna.html|g' \
+      -e 's|https://claude.ai/artifact/Lrk4npTCZyYP5Sz8P7c7c5|03-bronsalderns-forbindelser.html|g' \
+      -e 's|https://claude.ai/artifact/5jhrYBrX6KXxPYiSF1bj9c|04-fran-jarnalder-till-vikingatid.html|g' \
+      -e 's|https://claude.ai/artifact/4KtrLY28o8GLbJpeJ2pxAG|05-vikingatiden-och-varlden.html|g' \
+      "$1"
+}
+
 build() {
   local src="$1" dst="$2"
-  { skel
-    sed -e 's|https://claude.ai/artifact/L4VSE7AV435G2d3v7KzxPw|01-isen-och-de-forsta-manniskorna.html|g' \
-        -e 's|https://claude.ai/artifact/3nDFNcZb7sUJEeqUGCEtq7|02-de-forsta-bonderna.html|g' \
-        -e 's|https://claude.ai/artifact/MmrgHrKy5dhgDpu8m9HcQ9|02-de-forsta-bonderna.html|g' \
-        -e 's|https://claude.ai/artifact/Lrk4npTCZyYP5Sz8P7c7c5|03-bronsalderns-forbindelser.html|g' \
-        -e 's|https://claude.ai/artifact/5jhrYBrX6KXxPYiSF1bj9c|04-fran-jarnalder-till-vikingatid.html|g' \
-        "$src"
-    echo '</html>'
-  } > "docs/$dst"
+  { skel; rewrite "$src"; echo '</html>'; } > "docs/$dst"
+  echo "  $src -> docs/$dst"
+}
+
+# Nyare lektioner (fr.o.m. 05) är kompletta HTML-dokument: bara länkomskrivning.
+build_full() {
+  local src="$1" dst="$2"
+  rewrite "$src" > "docs/$dst"
   echo "  $src -> docs/$dst"
 }
 
@@ -35,6 +44,7 @@ build 01-isen-och-de-forsta-manniskorna.html 01-isen-och-de-forsta-manniskorna.h
 build 02-de-forsta-bonderna-v2.html 02-de-forsta-bonderna.html
 build 03-bronsalderns-forbindelser.html 03-bronsalderns-forbindelser.html
 build 04-fran-jarnalder-till-vikingatid.html 04-fran-jarnalder-till-vikingatid.html
+build_full 05-vikingatiden-och-varlden.html 05-vikingatiden-och-varlden.html
 rm -rf docs/bilder
 cp -R bilder docs/bilder
 find docs -name .DS_Store -delete

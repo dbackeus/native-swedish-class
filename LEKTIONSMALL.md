@@ -78,9 +78,14 @@ En cliffhanger/brygga till nästa lektion planteras gärna i slutet
 ## Design och teknik
 
 - **En självständig HTML-fil per lektion** i repots rot, namngiven
-  `NN-slug.html`. Filen publiceras som Claude-artefakt och saknar därför
-  doctype/html/head/body — börja med `<title>` och
-  `<meta name="claude:viewport-fit-sides" content="cover">`.
+  `NN-slug.html`. Från lektion 5 är filen ett komplett HTML-dokument
+  (`<!DOCTYPE html>`, `<html lang="sv">`, head med charset +
+  `viewport-fit=cover`, body) — artefaktservern kräver det numera.
+  Direkt efter `<title>`: en `<meta name="claude:search" content="...">`
+  med 2–4 meningar som beskriver sidan (krävs av artefaktservern).
+  Lektion 1–4 är äldre filer utan dokumentskal; `build.sh` lägger på
+  skalet för dem (`build`) men kopierar nyare lektioner rakt av
+  (`build_full`).
 - **Typsnitt (seriens identitet):** Bricolage Grotesque (rubriker) +
   Atkinson Hyperlegible (brödtext) via Google Fonts.
 - **Epokanpassad palett**, alla färger som tokens på `:root`. Mörkt tema
@@ -109,13 +114,15 @@ En cliffhanger/brygga till nästa lektion planteras gärna i slutet
 ## Publiceringschecklista
 
 1. Skriv `NN-slug.html` i repots rot, bilder i `bilder/NN/`.
-2. Publicera som artefakt (bilderna via `files`).
+2. Publicera som artefakt med `publish_files` (index.html + bilderna;
+   vid republicering: `slug` + `base_version`, patch-läget behåller
+   bilder som inte listas).
 3. Testa i webbläsaren: interaktionen (inkl. play-knapp), ljust + mörkt
    tema, mobilbredd.
 4. Uppdatera föregående lektions footer: "Nästa gång: …" → länk till den
    nya artefakten.
 5. `build.sh`: lägg till sed-mappning (ny artefakt-URL → filnamn) och en
-   `build`-rad.
+   `build_full`-rad.
 6. `docs/index.html`: gör lektionen klickbar med en kort blurb, lägg till
    nästa lektion som "kommer snart".
 7. README: lägg till bildkällorna.

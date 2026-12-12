@@ -28,4 +28,7 @@ Järnklump: Morgan Riley, CC BY-SA 3.0 ·
 Långhuset Gene fornby: Ångermanlands fornminnesförening, CC BY-SA 4.0 ·
 Kylverstenen: Helena Bonnevier/SHM, CC BY-SA 4.0 · Mynt från Sigdes:
 Rosa Norström 1907, public domain · Blästerugnsfoto: Dependability,
-CC BY-SA 4.0).
+CC BY-SA 4.0 · Spillingsskatten och dirhamerna: W.carter, CC BY-SA 4.0 ·
+Birka-husen: Holger.Ellgaard, CC BY-SA 3.0 · Osebergsskeppet: Larry Lamsa,
+CC BY 2.0 · Pireuslejonet: Asatruar, CC BY-SA 3.0 · Runslingan på lejonet:
+Giovanni Dall'Orto, fri licens med namngivning).

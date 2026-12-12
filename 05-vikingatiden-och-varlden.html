@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vikingatiden och världen</title>
+<meta name="claude:search" content="Interaktiv historielektion på svenska för barn om vikingatiden: handelsstaden Birka, silverskatterna på Gotland och resorna österut. Man drar i ett reglage och följer ett handelsskepp längs österledden på en Europakarta, läser en kort berättelse och tittar på foton av riktiga fynd. Lektion 5 av 20 i en serie om svensk historia för hemspråksundervisning, med frågor och ordlista.">
+<style>
+/* Layout: enspaltig lektionssida. Epoktema: hav i gryning, randigt segel, silver och runor. */
+:root{
+  --bg:#eef0e9;
+  --surface:#f9faf3;
+  --ink:#232720;
+  --muted:#656c60;
+  --accent:#2e6577;
+  --accent-soft:#d9e7ea;
+  --gold:#a87b24;
+  --gold-soft:#f3e5c6;
+  --band:#e3e8de;
+  --line:#d2d7c6;
+  --sky1:#dfe9ec;
+  --sky2:#f2e3c6;
+  --sun:#e2a63d;
+  --seaH:#7fa3b0;
+  --wave:#a9c4cd;
+  --hull:#4a382a;
+  --sail1:#b23a2e;
+  --sail2:#efe7d2;
+  --shield:#8fa1a8;
+  --sea:#cfe3ed;
+  --sea2:#aecedf;
+  --seawave:#9cc0d2;
+  --coast:#b5a885;
+  --land:#ece3c8;
+  --last:#7a5a3a;
+  --silver:#75848d;
+  --display:"Bricolage Grotesque","Avenir Next","Trebuchet MS",sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101311; --surface:#1b201c; --ink:#e9ece2; --muted:#a3ac9e;
+    --accent:#86b9c9; --accent-soft:#1c2e33;
+    --gold:#dfa84e; --gold-soft:#3a2c12;
+    --band:#232822; --line:#414a3e;
+    --sky1:#17222b; --sky2:#3d2f1e; --sun:#e2a63d;
+    --seaH:#1d3640; --wave:#2e5260;
+    --hull:#241a12; --sail1:#c04636; --sail2:#d8cdb2; --shield:#5b6a71;
+    --sea:#13252f; --sea2:#0c1b25; --seawave:#1f3a49; --coast:#4e4733; --land:#3b3a2b;
+    --last:#b08454; --silver:#b9c4c9;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101311; --surface:#1b201c; --ink:#e9ece2; --muted:#a3ac9e;
+  --accent:#86b9c9; --accent-soft:#1c2e33;
+  --gold:#dfa84e; --gold-soft:#3a2c12;
+  --band:#232822; --line:#414a3e;
+  --sky1:#17222b; --sky2:#3d2f1e; --sun:#e2a63d;
+  --seaH:#1d3640; --wave:#2e5260;
+  --hull:#241a12; --sail1:#c04636; --sail2:#d8cdb2; --shield:#5b6a71;
+  --sea:#13252f; --sea2:#0c1b25; --seawave:#1f3a49; --coast:#4e4733; --land:#3b3a2b;
+  --last:#b08454; --silver:#b9c4c9;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.6;
+  margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:env(safe-area-inset-top, 0px) calc(48px + env(safe-area-inset-bottom, 0px));
+}
+main{max-width:680px; margin:0 auto}
+h1,h2,h3{font-family:var(--display); line-height:1.12; text-wrap:balance; margin:0}
+p{margin:0}
+a{color:var(--accent)}
+
+/* ---------- Hero: skepp i gryningen ---------- */
+.hero{position:relative; overflow:hidden; border-radius:0 0 24px 24px;
+  background:linear-gradient(180deg, var(--sky1) 0%, var(--bg) 160%);
+  margin:0 -4px; padding:36px 22px 0}
+.eyebrow{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:10px}
+.hero .eyebrow{padding-right:52px}
+.theme{position:absolute; top:16px; right:16px; z-index:2; width:38px; height:38px; border-radius:50%; border:1.5px solid var(--line);
+  background:var(--surface); color:var(--muted); font-size:16px; cursor:pointer; display:grid; place-items:center; padding:0}
+.theme:hover{border-color:var(--accent); color:var(--accent)}
+.theme:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.hero h1{font-size:clamp(32px,7.5vw,48px); font-weight:800}
+.hero .lede{margin-top:14px; color:var(--muted); max-width:48ch}
+.scape{display:block; width:100%; height:auto; margin-top:18px}
+@media (prefers-reduced-motion: no-preference){
+  .ship{animation:bob 7s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .wavesh{animation:shimmer 5s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+}
+
+/* ---------- Tidslinje ---------- */
+.timeline{overflow-x:auto; padding:18px 22px 16px; margin:0 -4px}
+.timeline-track{position:relative; display:flex; min-width:660px; max-width:680px; margin:0 auto}
+.timeline-track::before{content:""; position:absolute; top:6px; left:calc(100%/14); right:calc(100%/14); height:2px; background:var(--line)}
+.t-stop{flex:1; position:relative; text-align:center; font-size:12px; line-height:1.35; color:var(--muted); padding-top:20px}
+.t-stop::after{content:""; position:absolute; top:1px; left:50%; transform:translateX(-50%); width:11px; height:11px; border-radius:50%; background:var(--line)}
+.t-stop.done::after{background:var(--muted)}
+.t-stop.here{color:var(--ink); font-weight:700}
+.t-stop.here::after{background:var(--gold); width:15px; height:15px; top:-1px; box-shadow:0 0 0 4px var(--gold-soft)}
+.t-stop .when{display:block; font-size:11px; opacity:.75; font-weight:400}
+.youare{display:inline-block; margin-top:5px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--gold); color:var(--surface); border-radius:999px; padding:2px 9px}
+
+/* ---------- Sektioner ---------- */
+section{margin-top:44px}
+.kicker{display:flex; align-items:center; gap:10px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--accent); margin-bottom:10px}
+.kicker::after{content:""; flex:1; height:1px; background:var(--line)}
+section h2{font-size:clamp(23px,5vw,30px); font-weight:700; margin-bottom:12px}
+section p + p{margin-top:12px}
+.note{font-size:13.5px; color:var(--muted); font-style:italic}
+
+/* ---------- Figurer med foton ---------- */
+.fig{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px; margin:0}
+.fig img{width:100%; height:auto; display:block; border-radius:9px}
+.fig .tag{position:absolute; top:18px; left:18px; font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  background:var(--ink); color:var(--bg); border-radius:999px; padding:3px 10px; opacity:.92}
+.fig figcaption{font-size:13.5px; color:var(--muted); margin-top:9px; line-height:1.5; padding:0 2px}
+.fig .credit{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); opacity:.8}
+.figwide{margin-top:16px}
+.figrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-top:16px; align-items:start}
+.figrow2{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:12px; margin-top:16px; align-items:start}
+
+/* ---------- Berättelsekort ---------- */
+.story{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-top:16px}
+.story .scene-tag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--gold-soft); color:var(--gold); border-radius:999px; padding:3px 11px; margin-bottom:12px}
+.story p + p{margin-top:10px}
+.story p:nth-of-type(1)::first-letter{font-family:var(--display); font-weight:800; font-size:3.1em; float:left; line-height:.85; padding:2px 8px 0 0; color:var(--accent)}
+
+/* ---------- Karta och reglage ---------- */
+.mapbox{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:16px}
+.mapbox svg{display:block; width:100%; height:auto; max-width:100%; border-radius:10px}
+.plainland{fill:var(--land); stroke:var(--coast); stroke-width:1.1; stroke-linejoin:round}
+.route{fill:none; stroke:var(--muted); stroke-width:1.6; stroke-dasharray:3 6; stroke-linecap:round; opacity:.7}
+.routeDone{fill:none; stroke:var(--gold); stroke-width:2.6; stroke-linecap:round}
+.map-controls{margin-top:16px}
+.yearline{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.yearlabel{font-family:var(--display); font-weight:800; font-size:23px}
+.play{width:42px; height:42px; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); color:var(--accent);
+  font-size:15px; cursor:pointer; display:grid; place-items:center; padding:0}
+.play:hover{border-color:var(--accent)}
+.play:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+input[type="range"]{width:100%; margin-top:10px; accent-color:var(--gold)}
+.ticks{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:2px}
+.legend{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:10px}
+.legend .dot{display:inline-block; width:11px; height:11px; border-radius:50%; background:var(--last); margin-right:6px; vertical-align:-1px}
+.legend .sq{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--silver); border:2px solid var(--surface); box-shadow:0 0 0 1px var(--silver); margin-right:7px; vertical-align:-1px}
+.epoch{margin-top:12px; min-height:4.6em; color:var(--muted); border-left:4px solid var(--gold);
+  background:var(--bg); border-radius:0 10px 10px 0; padding:10px 14px}
+.epoch strong{color:var(--ink)}
+
+/* ---------- Italien-band ---------- */
+.italy{background:var(--gold-soft); border-radius:16px; padding:22px 24px; margin-top:16px}
+.italy .kicker{color:var(--gold)}
+.italy .kicker::after{background:color-mix(in srgb, var(--gold) 30%, transparent)}
+.italy p + p{margin-top:12px}
+.italy .fig{background:var(--surface)}
+
+/* ---------- Ordlista ---------- */
+.words{display:grid; gap:10px; margin-top:16px}
+.word{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:12px 16px}
+.word b{font-family:var(--display); font-size:18px}
+.word span{color:var(--muted); font-size:15px; display:block}
+
+/* ---------- Föräldradel ---------- */
+details.parents{margin-top:48px; border-top:1px dashed var(--line); padding-top:14px; color:var(--muted); font-size:14px}
+details.parents summary{cursor:pointer; font-weight:700; color:var(--muted)}
+details.parents summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+details.parents h3{font-size:15px; margin:16px 0 6px; color:var(--ink)}
+details.parents ul{margin:6px 0 0; padding-left:20px}
+details.parents li{margin-top:4px}
+
+footer{margin-top:36px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px;
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero" id="topp">
+  <button type="button" id="themeBtn" class="theme" aria-label="Växla mellan ljust och mörkt läge"></button>
+  <p class="eyebrow">Svensk historia &middot; Del 2 &middot; Lektion 5</p>
+  <h1>Vikingatiden och världen</h1>
+  <p class="lede">Ny del av berättelsen! Människorna här har järn, runor &ndash; och nu bygger de världens smidigaste skepp. En del for ut för att röva, det är sant. Men de flesta resorna handlade om något annat: handel. Och spåren av den sträcker sig från Mälaren ända till Bagdad.</p>
+  <svg class="scape" viewBox="0 0 800 200" role="img" aria-label="Illustration: ett vikingaskepp med randigt segel i rött och vitt seglar på havet i gryningen, med sköldar längs relingen och måsar i skyn.">
+    <defs>
+      <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--sky1)"/>
+        <stop offset="1" style="stop-color:var(--sky2)"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="800" height="200" fill="url(#dawn)"/>
+    <circle cx="120" cy="116" r="38" fill="var(--sun)" opacity=".18"/>
+    <circle cx="120" cy="116" r="23" fill="var(--sun)" opacity=".9"/>
+    <g stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8">
+      <path d="M648 52 q8 -8 15 0 q7 -8 15 0"/>
+      <path d="M702 34 q6 -6 11 0 q5 -6 11 0"/>
+    </g>
+    <path d="M0 128 C150 122 300 132 450 128 C600 124 700 130 800 126 L800 200 L0 200 Z" fill="var(--seaH)"/>
+    <g class="wavesh" stroke="var(--wave)" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M70 152 q9 -6 18 0 q9 6 18 0"/>
+      <path d="M220 172 q9 -6 18 0 q9 6 18 0"/>
+      <path d="M620 164 q9 -6 18 0 q9 6 18 0"/>
+      <path d="M716 144 q9 -6 18 0 q9 6 18 0"/>
+    </g>
+    <g class="ship">
+      <path d="M420 60 L362 144" stroke="var(--hull)" stroke-width="2" opacity=".65"/>
+      <path d="M528 60 L590 142" stroke="var(--hull)" stroke-width="2" opacity=".65"/>
+      <rect x="420" y="58" width="108" height="62" rx="3" fill="var(--sail2)"/>
+      <rect x="420" y="58" width="18" height="62" fill="var(--sail1)"/>
+      <rect x="456" y="58" width="18" height="62" fill="var(--sail1)"/>
+      <rect x="492" y="58" width="18" height="62" fill="var(--sail1)"/>
+      <rect x="420" y="58" width="108" height="62" rx="3" fill="none" stroke="var(--hull)" stroke-width="2"/>
+      <path d="M474 150 V54 M416 58 H532" stroke="var(--hull)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M350 146 C400 155 548 155 598 146 C588 168 556 174 474 174 C392 174 360 168 350 146 Z" fill="var(--hull)"/>
+      <path d="M350 146 C342 130 340 112 348 96" stroke="var(--hull)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M348 96 q-11 -4 -7 -13 q4 -8 13 -3" stroke="var(--hull)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M598 146 C606 130 608 112 600 96" stroke="var(--hull)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M600 96 q11 -4 7 -13 q-4 -8 -13 -3" stroke="var(--hull)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="var(--hull)" stroke-width="1.5">
+        <circle cx="402" cy="148" r="7" fill="var(--sail1)"/>
+        <circle cx="436" cy="150" r="7" fill="var(--shield)"/>
+        <circle cx="470" cy="151" r="7" fill="var(--sail1)"/>
+        <circle cx="504" cy="150" r="7" fill="var(--shield)"/>
+        <circle cx="538" cy="148" r="7" fill="var(--sail1)"/>
+      </g>
+    </g>
+  </svg>
+</header>
+
+<nav class="timeline" aria-label="Tidslinje över hela kursen">
+  <div class="timeline-track">
+    <div class="t-stop done">Isen släpper taget<span class="when">ca 14 000 år sedan</span></div>
+    <div class="t-stop done">De första bönderna<span class="when">ca 6 000 år sedan</span></div>
+    <div class="t-stop done">Bronsåldern<span class="when">ca 3 500 år sedan</span></div>
+    <div class="t-stop done">Järnåldern<span class="when">ca 2 000 år sedan</span></div>
+    <div class="t-stop here">Vikingatiden<span class="when">ca 1 100 år sedan</span><br><span class="youare">du är här</span></div>
+    <div class="t-stop">Medeltiden<span class="when">ca 800 år sedan</span></div>
+    <div class="t-stop">Idag<span class="when">2026</span></div>
+  </div>
+</nav>
+
+<section id="gata">
+  <p class="kicker">En gåta</p>
+  <h2>Silvret i åkern</h2>
+  <p>Sommaren 1999 letade några forskare med metalldetektor i en åker på norra Gotland. Plötsligt tjöt apparaten &ndash; och ur jorden kom världens största vikingaskatt: <strong>67 kilo silver</strong>. Armringar, spiraler, tackor och ungefär 14&nbsp;000 mynt.</p>
+  <p>Men här är gåtan: nästan inget av mynten kom från Norden. De flesta har text på arabiska och präglades i städer som Bagdad och Samarkand, många hundra mil bort. Hur hamnade de i en gotländsk åker?</p>
+  <figure class="fig figwide">
+    <span class="tag">Riktigt fynd</span>
+    <img src="bilder/05/spillings.jpg" alt="Ett bord täckt av silverföremål: hundratals armringar, hopvirade spiraler, tackor och en liten trälåda fylld med mynt." width="880" height="610" loading="lazy">
+    <figcaption>En del av Spillingsskatten &ndash; armringar, silverspiraler och tackor, precis som de låg hoppackade. Skatten gömdes någon gång efter år 870 och hittades först 1999. Idag finns den på Gotlands Museum i Visby.
+      <a class="credit" href="https://commons.wikimedia.org/wiki/File:Spillings_Silver_Hoard_1.jpg">Foto: W.carter &middot; CC BY-SA 4.0</a></figcaption>
+  </figure>
+</section>
+
+<section id="berattelse">
+  <p class="kicker">Berättelsen</p>
+  <h2>Bryggan i Birka</h2>
+  <p>Vid den här tiden fanns Sveriges allra första stad: Birka, på ön Björkö i Mälaren. Dit kom skepp från alla håll, och tusentals människor bodde tätt ihop mellan bryggorna och verkstäderna.</p>
+  <div class="story">
+    <span class="scene-tag">Påhittad scen &ndash; byggd på riktiga fynd</span>
+    <p>Tänk dig en flicka på bryggan i Birka för ungefär 1&nbsp;100 år sedan. Två somrar har hon väntat &ndash; och nu glider det in, morbroderns skepp, så lastat att relingen nästan rör vattnet. Han har varit <em>i österled</em>: över havet och sedan uppför och nedför floder i många veckor, ända till Miklagård, den stora staden.</p>
+    <p>Ur skinnsäckarna kommer sådant hon aldrig sett: blankt siden, glaspärlor i alla färger &ndash; och en tung liten pung med silvermynt, fullskrivna med tecken som ingen på ön kan läsa. Morbror berättar om murar höga som berg och om marknader där det talas tio språk på en gång. Pälsarna och järnet han for ut med är borta. Och längst bak i skeppet sitter människor med rep om händerna &ndash; trälar, som ska säljas de också. Flickan tittar bort. Silvret blänker.</p>
+  </div>
+  <div class="figrow">
+    <figure class="fig">
+      <span class="tag">Rekonstruktion</span>
+      <img src="bilder/05/birka.jpg" alt="Rekonstruerade vikingatida trähus med halmtak och flätade staket, mellan björkar i solsken." width="880" height="660" loading="lazy">
+      <figcaption>Så här kan husen i Birka ha sett ut &ndash; återuppbyggda på Björkö, ovanpå den riktiga stadens lämningar. Idag är ön ett världsarv, och du kan åka båt dit från Stockholm.
+        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Birka_hus_2008a.JPG">Foto: Holger.Ellgaard &middot; CC BY-SA 3.0</a></figcaption>
+    </figure>
+    <figure class="fig">
+      <span class="tag">Riktigt fynd</span>
+      <img src="bilder/05/oseberg.jpg" alt="Osebergsskeppet i museet: ett slankt träskepp vars för och akter svänger upp i höga spiraler." width="880" height="586" loading="lazy">
+      <figcaption>Osebergsskeppet, begravt i en gravhög i Norge för nästan 1&nbsp;200 år sedan och bevarat i leran. Samma slags smidiga, grunda skepp byggdes här &ndash; de kunde segla på öppet hav <em>och</em> ros uppför floder.
+        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Oseberg_Ship_-_Viking_Ship_Museum_(Oslo).jpg">Foto: Larry Lamsa &middot; CC BY 2.0</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="karta">
+  <p class="kicker">Prova själv</p>
+  <h2>Res österledden</h2>
+  <p>Dra i reglaget (eller tryck på play) och följ ett handelsskepp från Birka hela vägen till Miklagård &ndash; vikingarnas namn på Konstantinopel. Och håll utkik efter vad som kommer tillbaka åt andra hållet.</p>
+  <div class="mapbox">
+    <svg viewBox="0 0 460 400" role="img" aria-label="Förenklad karta över Europa med en resväg från Birka i Mälaren över Östersjön, uppför floderna i öster och söderut till Miklagård vid Svarta havet. Ett skepp följer vägen söderut och ett silvermynt norrut.">
+      <defs>
+        <linearGradient id="seagrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sea)"/>
+          <stop offset="1" style="stop-color:var(--sea2)"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="460" height="400" fill="url(#seagrad)"/>
+      <g stroke="var(--seawave)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8">
+        <path d="M50 44 q7 -5 14 0 q7 5 14 0"/>
+        <path d="M30 222 q7 -5 14 0 q7 5 14 0"/>
+        <path d="M296 40 q7 -5 14 0 q7 5 14 0"/>
+        <path d="M156 324 q7 -5 14 0 q7 5 14 0"/>
+        <path d="M310 358 q7 -5 14 0 q7 5 14 0"/>
+      </g>
+      <!-- fastlandet -->
+      <path class="plainland" d="M22 273 L60 269 L104 272 L110 250 L100 228 L84 218 L70 211 L90 200 L123 192 L147 172 L180 146 L214 133 L217 104 L222 88 L235 81 L240 97 L233 111 L241 124 L281 132 L337 126 L361 111 L391 94 L403 67 L438 52 L460 47 L460 245 L443 252 L436 274 L449 294 L460 301 L460 310 L421 309 L399 313 L391 331 L387 344 L383 353 L385 363 L372 369 L359 361 L362 347 L353 341 L351 331 L342 306 L308 274 L281 252 L264 247 L267 257 L277 277 L288 291 L306 299 L327 316 L331 323 L317 323 L306 338 L302 350 L294 345 L289 329 L283 315 L263 296 L242 281 L221 263 L200 273 L177 276 L161 281 L150 301 L129 331 L117 352 L100 363 L63 371 L40 367 L24 359 L16 336 L25 305 Z"/>
+      <!-- Skandinaviska halvön -->
+      <path class="plainland" d="M209 0 L201 14 L182 31 L184 51 L196 69 L204 80 L217 75 L230 70 L239 72 L243 64 L253 81 L263 98 L271 107 L276 117 L284 107 L300 92 L312 84 L319 71 L331 61 L319 44 L321 24 L332 8 L336 0 Z"/>
+      <!-- Finland -->
+      <path class="plainland" d="M371 0 L364 16 L357 33 L363 46 L377 52 L394 54 L413 50 L434 47 L452 49 L460 44 L460 0 Z"/>
+      <!-- Brittiska öarna -->
+      <path class="plainland" d="M82 60 L95 74 L101 90 L96 104 L104 118 L112 136 L122 150 L133 154 L130 168 L114 176 L94 180 L70 184 L79 170 L66 158 L73 147 L84 140 L80 128 L68 118 L63 102 L61 84 L70 70 Z"/>
+      <path class="plainland" d="M14 127 L49 123 L56 140 L49 161 L26 167 L8 147 Z"/>
+      <!-- danska öar och Gotland -->
+      <ellipse class="plainland" cx="251" cy="109" rx="6" ry="5"/>
+      <ellipse class="plainland" cx="241" cy="111" rx="3.5" ry="4"/>
+      <ellipse class="plainland" cx="336" cy="86" rx="3.5" ry="7"/>
+      <!-- Korsika, Sardinien, Sicilien, Kreta -->
+      <path class="plainland" d="M219 279 L230 284 L226 301 L217 297 Z"/>
+      <path class="plainland" d="M215 306 L233 311 L231 333 L216 334 Z"/>
+      <path class="plainland" d="M252 347 L284 343 L280 361 L256 356 Z"/>
+      <path class="plainland" d="M387 378 L417 381 L404 388 L390 385 Z"/>
+      <!-- Anatolien och Nordafrika -->
+      <path class="plainland" d="M460 312 L433 322 L427 340 L434 359 L448 371 L460 369 Z"/>
+      <path class="plainland" d="M0 386 L55 379 L120 391 L170 393 L228 372 L237 361 L247 372 L300 391 L380 396 L460 393 L460 400 L0 400 Z"/>
+      <!-- Alperna -->
+      <path d="M199 268 l7 -9 7 9 M216 261 l7 -9 7 9 M233 255 l7 -9 7 9 M246 251 l7 -9 7 9" stroke="var(--coast)" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity=".9"/>
+      <!-- österledden -->
+      <path id="routePath" class="route" d="M321 66 C327 74 334 81 342 86 C356 83 371 72 385 64 C398 58 412 55 424 56 C428 68 431 88 433 112 C435 140 437 165 439 190 C441 215 442 235 444 254 C445 268 447 280 448 291"/>
+      <path id="routeDone" class="routeDone" d=""/>
+      <!-- stationspunkter -->
+      <g fill="var(--muted)">
+        <circle cx="321" cy="66" r="3"/><circle cx="424" cy="56" r="3"/><circle cx="438" cy="178" r="3"/><circle cx="448" cy="291" r="3"/>
+      </g>
+      <!-- markörer -->
+      <g id="silverDot" opacity="0"><circle r="5.5" fill="var(--silver)" stroke="var(--surface)" stroke-width="1.5"/></g>
+      <g id="shipDot"><circle r="10" fill="none" stroke="var(--last)" opacity=".4" stroke-width="2"/><circle r="6" fill="var(--last)" stroke="var(--surface)" stroke-width="1.5"/></g>
+      <!-- etiketter -->
+      <text x="312" y="62" font-size="12" fill="var(--muted)" text-anchor="end" font-weight="700">Birka</text>
+      <text x="430" y="182" font-size="10.5" fill="var(--muted)" text-anchor="end">dragställe &ndash; här</text>
+      <text x="430" y="194" font-size="10.5" fill="var(--muted)" text-anchor="end">bars båtarna</text>
+      <text x="440" y="285" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="700">Miklagård</text>
+      <text x="300" y="60" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-style="italic" opacity="0"> </text>
+      <text x="290" y="108" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-style="italic">Östersjön</text>
+      <text x="257" y="322" font-size="12" fill="var(--muted)" text-anchor="middle">Italien</text>
+      <text x="185" y="351" font-size="13" fill="var(--muted)" text-anchor="middle" font-style="italic">Medelhavet</text>
+      <text x="12" y="394" font-size="12" fill="var(--muted)">Förenklad karta &ndash; en av flera österleder</text>
+    </svg>
+    <div class="map-controls">
+      <div class="yearline">
+        <p class="yearlabel" id="stageName">Birka</p>
+        <button type="button" id="playBtn" class="play" aria-label="Spela upp resan">&#9654;</button>
+      </div>
+      <input type="range" id="timeSlider" min="0" max="120" value="0" step="1"
+        aria-label="Dra för att följa skeppet från Birka till Miklagård">
+      <div class="ticks" aria-hidden="true"><span>Birka</span><span>Havet</span><span>Floderna</span><span>Strömmen</span><span>Miklagård</span></div>
+      <p class="legend"><span><span class="dot"></span>skeppets last söderut</span><span><span class="sq"></span>silver norrut</span></p>
+      <p class="epoch" id="epochText" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="hurvetvi">
+  <p class="kicker">Detektivarbetet</p>
+  <h2>Hur vet vi det?</h2>
+  <p>På Gotland har man hittat omkring <strong>700 silverskatter</strong> &ndash; över ett ton silver sammanlagt. Och mynten är som små visitkort: på varje dirham står var och när det präglades, så forskarna kan följa silvrets väg från Bagdad och Samarkand hit upp. Många mynt är dessutom klippta i bitar &ndash; här räknade man inte pengar, man <em>vägde</em> dem. I Birkas gravar ligger siden från Kina och pärlor från halva världen. Sakerna berättar själva om resorna.</p>
+  <figure class="fig figwide">
+    <span class="tag">Riktiga fynd</span>
+    <img src="bilder/05/dirhamer.jpg" alt="Högar av silvermynt med arabisk skrift, många klippta i halvor och bitar." width="880" height="660" loading="lazy">
+    <figcaption>Dirhamer ur Spillingsskatten. Titta: skriften är arabisk, och många mynt är delade &ndash; behövde man ett halvt mynts silver klippte man helt enkelt myntet mitt itu.
+      <a class="credit" href="https://commons.wikimedia.org/wiki/File:Coins_Spilling_Silver_Hoard_2_closeup.jpg">Foto: W.carter &middot; CC BY-SA 4.0</a></figcaption>
+  </figure>
+</section>
+
+<section id="italien">
+  <div class="italy">
+    <p class="kicker">Kopplingen till Italien</p>
+    <h2>Lejonet med runorna</h2>
+    <p>I hamnstaden Pireus i Grekland satt i tusen år ett stort marmorlejon. På 1000-talet kom nordbor dit &ndash; många var <em>väringar</em>, nordiska krigare som tjänade kejsaren i Miklagård som livvakt. Några av dem ristade in långa runslingor på lejonets sidor, precis som på runstenarna hemma.</p>
+    <p>År 1687 erövrade Venedigs flotta trakten och tog lejonet som krigsbyte hem till Italien. Där står det än idag, vid porten till Venedigs gamla flottbas Arsenale. Så om du någon gång åker till Venedig kan du hälsa på ett lejon med runor ristade av människor härifrån &ndash; för tusen år sedan.</p>
+    <p class="note">Runorna ristades alltså på 1000-talet i Grekland &ndash; till Italien kom lejonet först 600 år senare.</p>
+    <div class="figrow2">
+      <figure class="fig">
+        <span class="tag">Riktig plats &ndash; idag</span>
+        <img src="bilder/05/lejon.jpg" alt="Ett stort sittande marmorlejon framför en tegelvägg vid Arsenale i Venedig." width="700" height="980" loading="lazy">
+        <figcaption>Pireuslejonet vid Arsenale i Venedig &ndash; över tre meter högt.
+          <a class="credit" href="https://commons.wikimedia.org/wiki/File:The_Piraeus_Lion_facing_forward_by_Asatruar_2011-05-09.jpg">Foto: Asatruar &middot; CC BY-SA 3.0</a></figcaption>
+      </figure>
+      <figure class="fig">
+        <span class="tag">Riktig runristning</span>
+        <img src="bilder/05/lejonrunor.jpg" alt="Närbild på lejonets flank där en sliten, slingrande runslinga svagt syns i marmorn." width="880" height="584" loading="lazy">
+        <figcaption>Runslingan på lejonets sida. Den är så sliten att ingen ens lade märke till den förrän 1797 &ndash; och forskarna kan än idag bara läsa delar av den.
+          <a class="credit" href="https://commons.wikimedia.org/wiki/File:6003_-_Venezia_-_Arsenale_-_Scritta_runica_su_leone_greco_(1040)_-_Foto_Giovanni_Dall%27Orto,_3-Aug-2007.jpg">Foto: Giovanni Dall'Orto</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="ord">
+  <p class="kicker">Tre svenska ord</p>
+  <h2>Ta med dig orden</h2>
+  <div class="words">
+    <div class="word"><b>viking</b><span>att &rdquo;fara i viking&rdquo; betydde att ge sig ut på rövartåg &ndash; men de flesta nordbor var bönder och handlare</span></div>
+    <div class="word"><b>österled</b><span>resvägen österut: över Östersjön och längs floderna, ända till Miklagård och vidare</span></div>
+    <div class="word"><b>Miklagård</b><span>&rdquo;den stora staden&rdquo; &ndash; vikingarnas namn på Konstantinopel, som idag heter Istanbul</span></div>
+  </div>
+</section>
+
+<details class="parents">
+  <summary>För föräldern: källor, tidsplan och osäkerheter</summary>
+  <h3>Förslag på tidsplan (ca 30 min tillsammans)</h3>
+  <ul>
+    <li>4 min &ndash; gåtan och Spillingsskatten</li>
+    <li>6 min &ndash; berättelsen om bryggan i Birka; de två bilderna</li>
+    <li>8 min &ndash; kartan: res österledden, hitta silvret på väg tillbaka</li>
+    <li>4 min &ndash; detektivarbetet och dirhamerna</li>
+    <li>6 min &ndash; Italien: lejonet med runorna</li>
+    <li>2 min &ndash; orden</li>
+  </ul>
+  <h3>Källor</h3>
+  <ul>
+    <li>Gotlands Museum: Spillingsskatten, funnen 16 juli 1999 vid Spillings utanför Slite; ca 67 kg silver, ca 14&nbsp;000 mynt (mest islamiska dirhamer), nedlagd efter ca 870</li>
+    <li>Stockholms universitet (numismatiska forskningsgruppen) m.fl.: över 700 silverdepåer på Gotland, sammanlagt över 1&nbsp;000 kg, nedlagda ca 800&ndash;1100-tal</li>
+    <li>Historiska museet och Riksantikvarieämbetet: Birka på Björkö, ca 750&ndash;970-tal, Sveriges första stad, världsarv; munken Ansgar besökte Birka ca 830</li>
+    <li>Snædal, <em>Runinskrifterna på Pireuslejonet i Venedig</em> (Riksantikvarieämbetet 2014): slingorna ristades vid olika tillfällen under 1000-talet, troligen av nordbor i bysantinsk tjänst; Brate (1914) läste ordet &rdquo;svear&rdquo;</li>
+    <li>Pireuslejonet togs till Venedig som krigsbyte av Francesco Morosini 1687; runorna uppmärksammades först av Åkerblad ca 1797&ndash;99</li>
+    <li>Osebergsskeppet: norskt gravfynd från ca 820, Vikingskipshuset/Universitetet i Oslo &ndash; samma skeppsbyggartradition som i hela Norden</li>
+  </ul>
+  <h3>Bildkällor (alla fria licenser, länkade i bildtexterna)</h3>
+  <ul>
+    <li>Spillingsskatten och dirhamerna &ndash; foto W.carter, CC BY-SA 4.0</li>
+    <li>Rekonstruerade hus på Björkö &ndash; foto Holger.Ellgaard, CC BY-SA 3.0</li>
+    <li>Osebergsskeppet &ndash; foto Larry Lamsa, CC BY 2.0</li>
+    <li>Pireuslejonet &ndash; foto Asatruar, CC BY-SA 3.0</li>
+    <li>Runslingan på lejonet &ndash; foto Giovanni Dall'Orto (fri licens med namngivning)</li>
+  </ul>
+  <h3>Osäkerheter och förenklingar</h3>
+  <ul>
+    <li>Varför så många skatter grävdes ner och aldrig hämtades vet ingen: sparande, orostider eller religiösa skäl &ndash; alla är tolkningar.</li>
+    <li>Kartans väg är en förenkling: det fanns flera österleder (bland annat via Volga respektive Dnepr), och de flesta resenärer åkte bara en del av vägen &ndash; varorna byttes i många led.</li>
+    <li>Berättelsescenen är fiktion. Birkas handel, sidenfynden och pälshandeln är belagda. Att trälar såldes är väl belagt i både arkeologi och skriftliga källor &ndash; ett svårt men viktigt ämne att prata om; slavhandeln var en stor del av vikingatidens ekonomi.</li>
+    <li>Vem som ristade på Pireuslejonet är delvis tolkning: slingorna är hårt vittrade, och bara delar kan läsas säkert. Att ristarna var nordbor på 1000-talet är forskarnas samlade bedömning.</li>
+    <li>Osebergsskeppet är norskt; inga lika välbevarade skepp har hittats i Sverige, men samma skeppstyp användes här (jämför Vendel- och Valsgärdebåtarna).</li>
+    <li>&rdquo;Vikingatiden&rdquo; ca 800&ndash;1050: själva ordet viking betecknade sjöfarare/rövare, inte ett folk &ndash; ingen kallade sig själv &rdquo;viking&rdquo; till vardags.</li>
+  </ul>
+</details>
+
+<footer>
+  <span>Del 2 &middot; Lektion 5 av 20</span>
+  <span><a href="https://claude.ai/artifact/5jhrYBrX6KXxPYiSF1bj9c">&larr; Lektion 4: Från järnålder till vikingatid</a></span>
+  <span>Nästa gång: Västerut över haven</span>
+</footer>
+
+</main>
+<script>
+(function(){
+  var slider = document.getElementById('timeSlider');
+  var stageName = document.getElementById('stageName');
+  var epochText = document.getElementById('epochText');
+  var playBtn = document.getElementById('playBtn');
+  var route = document.getElementById('routePath');
+  var routeDone = document.getElementById('routeDone');
+  var ship = document.getElementById('shipDot');
+  var silver = document.getElementById('silverDot');
+  var L = route.getTotalLength();
+
+  function stageFor(v){
+    if (v < 18) return ['Birka', '<strong>Bryggorna i Birka.</strong> Skeppet lastas: päls norrifrån, järn och bärnsten. Besättningen tar farväl – resan tar hela seglingssäsongen.'];
+    if (v < 45) return ['Över Östersjön', '<strong>Österut över havet.</strong> Förbi Gotland och in i Finska viken. Skeppen är grunda och lätta – byggda för att klara både öppet hav och floder.'];
+    if (v < 72) return ['Floderna och dragställena', '<strong>Nu tar musklerna vid.</strong> Uppför floderna – och mellan dem dras och bärs båtarna över land, på platser som kallas dragställen. Där möts handelsmän från många håll.'];
+    if (v < 95) return ['Söderut med strömmen', '<strong>Med strömmen mot söder.</strong> På de stora floderna går det fortare, men forsarna är farliga. Längs vägen ligger handelsplatser där många språk talas.'];
+    return ['Miklagård', '<strong>Framme i Miklagård!</strong> Konstantinopel – en av världens största städer, med murar höga som berg. Lasten byts mot siden, glas och silver. Och silvret? Det är redan på väg norrut – mot en åker på Gotland.'];
+  }
+
+  function render(){
+    var v = +slider.value;
+    var f = v / 120;
+    var p = route.getPointAtLength(f * L);
+    ship.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+    routeDone.setAttribute('d', route.getAttribute('d'));
+    routeDone.setAttribute('stroke-dasharray', (f * L).toFixed(1) + ' ' + L.toFixed(1));
+    if (v >= 60){
+      var f2 = 1 - (v - 60) / 60;
+      var p2 = route.getPointAtLength(f2 * L);
+      silver.setAttribute('transform', 'translate(' + (p2.x - 7).toFixed(1) + ' ' + (p2.y - 5).toFixed(1) + ')');
+      silver.setAttribute('opacity', '1');
+    } else {
+      silver.setAttribute('opacity', '0');
+    }
+    var s = stageFor(v);
+    stageName.textContent = s[0];
+    epochText.innerHTML = s[1];
+  }
+
+  var playing = false, rafId = null, pos = 0, lastTs = null;
+  function setPlaying(p){
+    playing = p;
+    playBtn.innerHTML = p ? '&#10074;&#10074;' : '&#9654;';
+    playBtn.setAttribute('aria-label', p ? 'Pausa' : 'Spela upp resan');
+    if (p){ pos = +slider.value; lastTs = null; rafId = requestAnimationFrame(tick); }
+    else if (rafId) cancelAnimationFrame(rafId);
+  }
+  function tick(ts){
+    if (!playing) return;
+    if (lastTs == null) lastTs = ts;
+    pos += (ts - lastTs) * 0.015;
+    lastTs = ts;
+    if (pos >= 120){ pos = 120; slider.value = 120; render(); setPlaying(false); return; }
+    slider.value = Math.round(pos);
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', function(){
+    if (!playing && +slider.value >= 120) { slider.value = 0; render(); }
+    setPlaying(!playing);
+  });
+  slider.addEventListener('input', function(){ if (playing) setPlaying(false); render(); });
+  render();
+})();
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  function effective(){
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function icon(){ btn.textContent = effective() === 'dark' ? '☀' : '☾'; }
+  try{
+    var saved = localStorage.getItem('historia-tema');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  }catch(e){}
+  icon();
+  btn.addEventListener('click', function(){
+    var next = effective() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('historia-tema', next); }catch(e){}
+    icon();
+  });
+})();
+</script>
+</body>
+</html>
